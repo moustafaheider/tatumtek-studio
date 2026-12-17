@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>TatumTek Delivery Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef3f6;--paper:#ffffffd9;--ink:#102c3e;--mut:#506577;--line:#d7e1e9;--teal:#086b65;--action:#075f5a;--hot:#ef673f;--err:#b42318;color-scheme:light}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font:16px/1.5 Inter,-apple-system,"Segoe UI",sans-serif;color:var(--ink);background:radial-gradient(1200px 700px at 12% 8%,#d8efe9 0,transparent 60%),radial-gradient(900px 700px at 92% 90%,#fde3d6 0,transparent 55%),var(--bg)}
+#gate{min-height:100%;display:grid;place-items:center;padding:24px}
+.card{width:min(420px,100%);background:var(--paper);backdrop-filter:blur(24px) saturate(1.4);-webkit-backdrop-filter:blur(24px) saturate(1.4);border:1px solid #ffffffb3;border-radius:24px;box-shadow:0 1px 2px #102c3e10,0 24px 60px #102c3e1f;padding:32px 30px 26px}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+.brand b{display:block;font-size:20px;letter-spacing:-.01em}.brand small{display:block;color:var(--mut);font-size:13px}
+h1{font-size:24px;line-height:1.15;margin:0 0 6px;letter-spacing:-.02em}
+p.lead{margin:0 0 20px;color:var(--mut);font-size:15px}
+label{display:block;font-size:13px;font-weight:600;color:var(--mut);margin:0 0 14px}
+input{display:block;width:100%;margin-top:6px;font:inherit;font-size:16px;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:12px;padding:11px 13px;min-height:46px}
+input:focus{outline:3px solid #086b6540;border-color:var(--teal)}
+button{font:inherit;font-weight:600;border:0;border-radius:999px;min-height:46px;padding:0 20px;cursor:pointer}
+.solid{width:100%;background:var(--action);color:#fff;margin-top:4px}.solid:hover{background:#064d49}.solid:disabled{opacity:.6;cursor:progress}
+.link{background:none;color:var(--teal);padding:0;min-height:36px;font-weight:500}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;flex-wrap:wrap}
+.err{color:var(--err);font-size:14px;min-height:20px;margin:2px 0 8px}
+.note{font-size:13px;color:var(--mut);margin-top:16px;border-top:1px solid var(--line);padding-top:14px}
+.drop{border:1.5px dashed var(--line);border-radius:14px;padding:18px;text-align:center;color:var(--mut);font-size:14px;margin-bottom:12px}
+.bar{height:6px;border-radius:9px;background:#e3ebef;overflow:hidden;margin:14px 0 4px}.bar i{display:block;height:100%;width:0;background:var(--teal);transition:width .2s}
+#app{position:fixed;inset:0;width:100%;height:100%;border:0;display:none;background:var(--bg)}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div id="gate">
+ <div class="card">
+  <div class="brand">
+   <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="22" width="32" height="12" rx="3" fill="#ef673f"/><rect x="9" y="12" width="26" height="10" rx="3" fill="#f59a72"/><rect x="14" y="4" width="20" height="8" rx="3" fill="#086b65"/></svg>
+   <div><b>TatumTek</b><small>Delivery Studio</small></div>
+  </div>
+
+  <form id="signin">
+   <h1>Sign in</h1>
+   <p class="lead">For the TatumTek project team. Accounts are created by an Admin.</p>
+   <label>Email<input id="email" type="email" autocomplete="username" required></label>
+   <label>Password<input id="password" type="password" autocomplete="current-password" required></label>
+   <div class="err" id="err1" role="alert"></div>
+   <button class="solid" id="go1">Sign in</button>
+      <p class="note">Forgot your password? Ask a Studio Admin to reset it.</p>
+  </form>
+
+  <form id="change" hidden>
+   <h1>Choose your password</h1>
+   <p class="lead" id="hello">Replace the temporary password you were given.</p>
+   <label>New password<input id="p1" type="password" autocomplete="new-password" minlength="10" required></label>
+   <label>Repeat it<input id="p2" type="password" autocomplete="new-password" minlength="10" required></label>
+   <div class="err" id="err2" role="alert"></div>
+   <button class="solid" id="go2">Save and continue</button>
+   <p class="note">At least 10 characters.</p>
+  </form>
+
+  <form id="setup" hidden>
+   <h1>Set up Studio</h1>
+   <p class="lead">Creates the first Admin account. Works once, with the setup code.</p>
+   <label>Setup code<input id="code" autocomplete="off" required></label>
+   <label>Your name<input id="sname" autocomplete="name" required></label>
+   <label>Title<input id="stitle" placeholder="e.g. EVP Design &amp; BIM"></label>
+   <label>Email<input id="semail" type="email" autocomplete="username" required></label>
+   <label>Password<input id="spass" type="password" autocomplete="new-password" minlength="10" required></label>
+   <div class="err" id="err3" role="alert"></div>
+   <button class="solid" id="go3">Create Admin account</button>
+   <div class="row"><button type="button" class="link" id="toSignin">Back to sign in</button></div>
+  </form>
+
+  <form id="upload" hidden>
+   <h1>Load the Studio file</h1>
+   <p class="lead">No Studio version has been published yet. Choose TatumTek-Studio-live.html. Only Admins see this.</p>
+   <label class="drop">Studio file<input id="appfile" type="file" accept=".html" required></label>
+   <label class="drop">Drawing previews (optional: index.js and .webp files from sheets)<input id="sheetfiles" type="file" multiple accept=".js,.webp"></label>
+   <div class="err" id="err4" role="alert"></div>
+   <button class="solid" id="go4">Publish to the team</button>
+  </form>
+
+  <div id="loading" hidden>
+   <h1>Opening Studio</h1>
+   <p class="lead" id="loadText">Loading your workspace…</p>
+   <div class="bar"><i id="barFill"></i></div>
+   <div class="err" id="err5" role="alert"></div>
+   <div class="row"><span></span><button type="button" class="link" id="out5">Sign out</button></div>
+  </div>
+ </div>
+</div>
+<iframe id="app" title="TatumTek Delivery Studio"></iframe>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
+<script>
+{
+const URL_ = 'https://hgzxozsnmuchittjvaqm.supabase.co';
+const KEY = 'sb_publishable_1qtMJrkEavMWY0SjVnBhug_h1XzVHD2';
+const $ = id => document.getElementById(id);
+const screens = ['signin','change','setup','upload','loading'];
+const show = s => screens.forEach(k => $(k).hidden = k !== s);
+const fail = (id, e) => { $(id).textContent = e?.message || String(e || 'Something went wrong.'); };
+if (!window.supabase) { show('loading'); $('loadText').textContent = 'The sign-in service could not load. Check your connection and refresh.'; }
+const sb = window.supabase.createClient(URL_, KEY, { auth: { persistSession: true, autoRefreshToken: true, storageKey: 'tt-studio-auth' } });
+const listeners = new Set();
+let me = null, channel = null, opened = false;
+
+async function signOut() { try { await sb.auth.signOut(); } catch {} location.reload(); }
+
+async function enter() {
+  show('loading'); $('err5').textContent = '';
+  const { data, error } = await sb.rpc('studio_me');
+  if (error) return fail('err5', error);
+  if (!data) { await sb.auth.signOut(); show('signin'); return fail('err1', 'This account does not have Studio access. Ask an Admin.'); }
+  me = data;
+  if (me.must_change) { $('hello').textContent = 'Welcome, ' + me.name + '. Replace the temporary password you were given.'; return show('change'); }
+  $('loadText').textContent = 'Loading Studio…';
+  const dl = await sb.storage.from('studio').download('app.html');
+  if (dl.error || !dl.data) { if (me.level === 'Admin') return show('upload'); return fail('err5', 'Studio has not been published yet. Ask an Admin.'); }
+  $('barFill').style.width = '60%';
+  let html = await dl.data.text();
+  // Drawing previews: short-lived links, refreshed on each sign-in
+  window.studio14.sheets = {};
+  const list = await sb.storage.from('studio').list('sheets', { limit: 1000 });
+  const webp = (list.data || []).map(f => f.name).filter(n => n.endsWith('.webp'));
+  if (webp.length) {
+    const signed = await sb.storage.from('studio').createSignedUrls(webp.map(n => 'sheets/' + n), 43200);
+    (signed.data || []).forEach(x => { if (x.signedUrl) window.studio14.sheets[x.path.slice(7)] = x.signedUrl; });
+  }
+  $('barFill').style.width = '90%';
+  if (!channel) channel = sb.channel('studio-rev').on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'workspace_rev' }, p => listeners.forEach(f => f(p.new.rev))).subscribe();
+  const frame = $('app');
+  frame.src = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
+  frame.onload = () => { frame.style.display = 'block'; $('gate').hidden = true; document.title = 'TatumTek Delivery Studio'; };
+  opened = true;
+}
+
+window.studio14 = {
+  sb, sheets: {},
+  get me() { return me; },
+  onRev(f) { listeners.add(f); return () => listeners.delete(f); },
+  signOut,
+  async team(body) {
+    const { data, error } = await sb.functions.invoke('team', { body });
+    if (error) { let m = error.message; try { m = (await error.context.json()).error || m; } catch {} throw Error(m); }
+    return data;
+  },
+  async changePassword(p) {
+    if (String(p).length < 10) throw Error('Use at least 10 characters.');
+    const { error } = await sb.auth.updateUser({ password: p }); if (error) throw error;
+    await sb.rpc('studio_password_changed');
+  },
+  async publish(file, sheetFiles = []) {
+    if (!/\.html?$/i.test(file.name)) throw Error('Choose the Studio .html file.');
+    const text = await file.text();
+    if (!text.includes('window.live14')) throw Error('That is not the team version of Studio (TatumTek-Studio-live.html).');
+    const up = await sb.storage.from('studio').upload('app.html', new Blob([text], { type: 'text/plain' }), { upsert: true, contentType: 'text/plain' });
+    if (up.error) throw up.error;
+    for (const f of sheetFiles) {
+      if (!/^[\w-]+\.(webp|js)$/.test(f.name)) continue;
+      const r = await sb.storage.from('studio').upload('sheets/' + f.name, f, { upsert: true, contentType: f.name.endsWith('.js') ? 'text/plain' : 'image/webp' });
+      if (r.error) throw r.error;
+    }
+  }
+};
+
+$('toSignin').onclick = () => show('signin');
+$('out5').onclick = signOut;
+
+$('signin').onsubmit = async e => {
+  e.preventDefault(); $('err1').textContent = ''; $('go1').disabled = true;
+  const { error } = await sb.auth.signInWithPassword({ email: $('email').value.trim(), password: $('password').value });
+  $('go1').disabled = false;
+  if (error) return fail('err1', error.message === 'Invalid login credentials' ? 'That email and password do not match.' : /fetch|network/i.test(error.message) ? 'Cannot reach the Studio server. Open Studio from its web address, not from a file preview.' : error);
+  $('password').value = ''; enter();
+};
+$('change').onsubmit = async e => {
+  e.preventDefault(); $('err2').textContent = '';
+  if ($('p1').value !== $('p2').value) return fail('err2', 'The two passwords are different.');
+  $('go2').disabled = true;
+  try { await window.studio14.changePassword($('p1').value); $('p1').value = $('p2').value = ''; me.must_change = false; enter(); }
+  catch (x) { fail('err2', x); } finally { $('go2').disabled = false; }
+};
+$('setup').onsubmit = async e => {
+  e.preventDefault(); $('err3').textContent = ''; $('go3').disabled = true;
+  try {
+    const { data, error } = await sb.functions.invoke('team', { body: { action: 'bootstrap', code: $('code').value.trim(), name: $('sname').value.trim(), title: $('stitle').value.trim(), email: $('semail').value.trim(), password: $('spass').value } });
+    if (error) { let m = error.message; try { m = (await error.context.json()).error || m; } catch {} throw Error(m); }
+    const r = await sb.auth.signInWithPassword({ email: $('semail').value.trim(), password: $('spass').value });
+    if (r.error) throw r.error;
+    $('spass').value = ''; enter();
+  } catch (x) { fail('err3', x); } finally { $('go3').disabled = false; }
+};
+$('upload').onsubmit = async e => {
+  e.preventDefault(); $('err4').textContent = ''; $('go4').disabled = true;
+  try { await window.studio14.publish($('appfile').files[0], [...$('sheetfiles').files]); enter(); }
+  catch (x) { fail('err4', x); } finally { $('go4').disabled = false; }
+};
+
+sb.auth.onAuthStateChange((ev) => { if (ev === 'SIGNED_OUT' && opened) location.reload(); });
+sb.auth.getSession().then(({ data }) => data.session ? enter() : show('signin'));
+}
+</script>
+</body>
+</html>
