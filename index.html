@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
-<title>TatumTek Delivery Studio</title>
+<title>TatumTek Portal</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -40,7 +40,7 @@ button{font:inherit;font-weight:600;border:0;border-radius:999px;min-height:46px
  <div class="card">
   <div class="brand">
    <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="22" width="32" height="12" rx="3" fill="#ef673f"/><rect x="9" y="12" width="26" height="10" rx="3" fill="#f59a72"/><rect x="14" y="4" width="20" height="8" rx="3" fill="#086b65"/></svg>
-   <div><b>TatumTek</b><small>Delivery Studio</small></div>
+   <div><b>TatumTek</b><small>Project Portal</small></div>
   </div>
 
   <form id="signin">
@@ -94,7 +94,7 @@ button{font:inherit;font-weight:600;border:0;border-radius:999px;min-height:46px
   </div>
  </div>
 </div>
-<iframe id="app" title="TatumTek Delivery Studio"></iframe>
+<iframe id="app" title="TatumTek Portal"></iframe>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
 <script>
@@ -136,7 +136,7 @@ async function enter() {
   if (!channel) channel = sb.channel('studio-rev').on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'workspace_rev' }, p => listeners.forEach(f => f(p.new.rev))).subscribe();
   const frame = $('app');
   frame.src = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
-  frame.onload = () => { frame.style.display = 'block'; $('gate').hidden = true; document.title = 'TatumTek Delivery Studio'; };
+  frame.onload = () => { frame.style.display = 'block'; $('gate').hidden = true; document.title = 'TatumTek Portal'; };
   opened = true;
 }
 
