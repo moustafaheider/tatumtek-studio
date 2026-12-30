@@ -145,6 +145,17 @@ function newVersion() {
 }
 async function signOut() { try { await sb.auth.signOut(); } catch {} location.reload(); }
 
+// Always the published version, never a copy the browser kept from earlier
+async function latest() {
+  try { const v = await sb.from('workspace_rev').select('app_rev').eq('id', 1).maybeSingle(); appRev = v.data?.app_rev ?? null; } catch {}
+  try {
+    const { data: { session } } = await sb.auth.getSession();
+    const r = await fetch(URL_ + '/storage/v1/object/authenticated/studio/app.html?v=' + (appRev ?? 0) + '-' + Date.now(), { cache: 'no-store', headers: { apikey: KEY, Authorization: 'Bearer ' + session.access_token } });
+    if (r.ok) return { data: await r.blob() };
+  } catch {}
+  return sb.storage.from('studio').download('app.html');
+}
+
 async function enter() {
   show('loading'); $('err5').textContent = '';
   const { data, error } = await sb.rpc('studio_me');
@@ -154,7 +165,7 @@ async function enter() {
   if (me.must_change) { $('hello').textContent = 'Welcome, ' + me.name + '. Replace the temporary password you were given.'; return show('change'); }
   if (new URLSearchParams(location.search).has('publish') && me.owner) { $('upH').textContent = 'Publish a new version'; $('upP').textContent = 'Choose TatumTek-Studio-live.html. Everyone gets it automatically.'; return show('upload'); }
   $('loadText').textContent = 'Loading Studio…';
-  const dl = await sb.storage.from('studio').download('app.html');
+  const dl = await latest();
   if (dl.error || !dl.data) { if (me.owner) return show('upload'); return fail('err5', 'Studio has not been published yet. Ask an Admin.'); }
   $('barFill').style.width = '60%';
   let html = await dl.data.text();
@@ -167,7 +178,6 @@ async function enter() {
     (signed.data || []).forEach(x => { if (x.signedUrl) window.studio14.sheets[x.path.slice(7)] = x.signedUrl; });
   }
   $('barFill').style.width = '90%';
-  try { const v = await sb.from('workspace_rev').select('app_rev').eq('id', 1).maybeSingle(); appRev = v.data?.app_rev ?? null; } catch {}
   if (!channel) channel = sb.channel('studio-rev').on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'workspace_rev' }, p => { listeners.forEach(f => f(p.new.rev)); if (appRev != null && p.new.app_rev > appRev) newVersion(); }).subscribe();
   const frame = $('app');
   frame.src = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
@@ -194,7 +204,7 @@ window.studio14 = {
     if (!/\.html?$/i.test(file.name)) throw Error('Choose the Studio .html file.');
     const text = await file.text();
     if (!text.includes('window.live14')) throw Error('That is not the team version of Studio (TatumTek-Studio-live.html).');
-    const up = await sb.storage.from('studio').upload('app.html', new Blob([text], { type: 'text/plain' }), { upsert: true, contentType: 'text/plain' });
+    const up = await sb.storage.from('studio').upload('app.html', new Blob([text], { type: 'text/plain' }), { upsert: true, contentType: 'text/plain', cacheControl: '0' });
     if (up.error) throw up.error;
     for (const f of sheetFiles) {
       if (!/^[\w-]+\.(webp|js)$/.test(f.name)) continue;
