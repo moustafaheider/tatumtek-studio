@@ -179,7 +179,11 @@ async function enter() {
     (signed.data || []).forEach(x => { if (x.signedUrl) window.studio14.sheets[x.path.slice(7)] = x.signedUrl; });
   }
   $('barFill').style.width = '90%';
-  if (!channel) channel = sb.channel('studio-rev').on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'workspace_rev' }, p => { listeners.forEach(f => f(p.new.rev)); if (appRev != null && p.new.app_rev > appRev) newVersion(); }).subscribe();
+  // Private channel: the server lets only members listen (version 16 database rules). If it is refused, use the open one:
+  // it carries only the version number, and the database still decides who receives it.
+  try { await sb.realtime.setAuth(); } catch {}
+  const watch = priv => { const c = sb.channel('studio-rev', { config: { private: priv } }).on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'workspace_rev' }, p => { listeners.forEach(f => f(p.new.rev)); if (appRev != null && p.new.app_rev > appRev) newVersion(); }).subscribe(s => { if (s === 'CHANNEL_ERROR' && priv && channel === c) { sb.removeChannel(c); channel = watch(false); } }); return c; };
+  if (!channel) channel = watch(true);
   const frame = $('app');
   frame.src = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
   frame.onload = () => { frame.style.display = 'block'; $('gate').hidden = true; document.title = 'Phoenix · TatumTek'; };
